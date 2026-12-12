@@ -64,7 +64,7 @@ export function mountHeroCrest3D(containerId) {
   createStudioLighting(scene);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
-  camera.position.set(0, 0, 5.6);
+  camera.position.set(0, 0, 6.3);
 
   const bgRig = new THREE.Group();
   bgRig.position.y = 0.36;
@@ -237,16 +237,26 @@ export function mountHeroCrest3D(containerId) {
       c.style.setProperty('--fy', '0px');
     });
 
-    const box = container.getBoundingClientRect();
+    const box = canvas.getBoundingClientRect();
     const w = Math.max(box.width, 1);
     const h = Math.max(box.height, 1);
     const cRect = crestImg.getBoundingClientRect();
     const cx = cRect.left - box.left + cRect.width * 0.5;
     const cy = cRect.top - box.top + cRect.height * 0.52;
 
-    // Keep Three.js 3D orbital rings dead-centered behind the crest across desktop, Mac & mobile!
+    // Keep Three.js 3D orbital rings dead-centered behind the crest and dynamically fitted inside the canvas so rings NEVER clip on any viewport!
     const hubWorld = pxToWorld(cx, cy, w, h, 0);
+    bgRig.position.x = hubWorld.x;
     bgRig.position.y = hubWorld.y;
+
+    const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+    const visW = visH * (w / h);
+    const maxTop = visH * 0.5 - hubWorld.y;
+    const maxBottom = visH * 0.5 + hubWorld.y;
+    const maxSide = visW * 0.5 - Math.abs(hubWorld.x);
+    const safeRadius = Math.max(0.6, Math.min(maxTop, maxBottom, maxSide) * 0.90);
+    const rigScale = Math.min(0.96, Math.max(0.55, safeRadius / 1.78));
+    bgRig.scale.setScalar(rigScale);
 
     // Clear old 3D tube geometries cleanly
     armMeshes.forEach((m) => {
@@ -308,7 +318,7 @@ export function mountHeroCrest3D(containerId) {
   }, { passive: true });
 
   function resize() {
-    const rect = container.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     const w = Math.max(Math.round(rect.width), 100);
     const h = Math.max(Math.round(rect.height), 100);
     renderer.setSize(w, h, false);
