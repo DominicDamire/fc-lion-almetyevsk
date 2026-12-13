@@ -1,0 +1,499 @@
+@font-face {
+  font-family: Manrope;
+  src: url('./fonts/manrope-cyrillic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('./fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+2000-206F,U+20AC,U+2122;
+}
+@font-face {
+  font-family: Alumni;
+  src: url('./fonts/alumni-sans-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: Alumni;
+  src: url('./fonts/alumni-sans-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+2000-206F,U+20AC,U+2122;
+}
+
+@font-face {
+  font-family: Caveat;
+  src: url('./fonts/caveat-cyrillic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: Caveat;
+  src: url('./fonts/caveat-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+2000-206F,U+20AC,U+2122;
+}
+
+:root {
+  --night: #061326;
+  --ink: #082143;
+  --muted: #465871;
+  --blue: #1249bc;
+  --sky: #75cfff;
+  --gold: #ffd155;
+  --paper: #f8f5ea;
+  --border: #c4c5bf;
+  --gutter: clamp(24px, 6.25vw, 128px);
+  --header: clamp(76px, 5.9vw, 94px);
+  --ease: cubic-bezier(.21, .78, .35, 1);
+}
+*, *::after, *::before { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header) }
+html:has(dialog[open]) { overflow: hidden }
+body, figure, h1, h2, h3, p, dl, dd, blockquote, fieldset { margin: 0 }
+body {
+  font: 500 16px/1.55 Manrope, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; cursor: pointer }
+button, fieldset { background: none; border: 0; padding: 0 }
+a { color: inherit; text-decoration: none }
+button, a, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+img, video { display: block; width: 100%; height: auto; object-fit: cover }
+::selection { color: var(--ink); background: var(--gold) }
+:focus-visible { outline: 3px solid #3095ff; outline-offset: 4px }
+[hidden] { display: none !important }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden }
+.icon {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.skip:not(:focus), .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip:focus { position: fixed; top: 10px; left: 10px; z-index: 20; background: white; padding: 10px }
+.wrap { width: min(100% - var(--gutter) * 2, 1392px); margin-inline: auto }
+.section { padding-block: clamp(58px, 5.8vw, 102px) }
+.display, .brand strong, .club-title, .fixture h2, .place h3, .coach h3, .weekday h3 {
+  font: 830 1em/.91 Alumni, Impact, sans-serif;
+  text-transform: uppercase;
+}
+.display { font-size: clamp(52px, 5.25vw, 84px); letter-spacing: -.015em }
+.btn, .round, .apply, .ticket {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; gap: 12px;
+  transition: color .2s, background .2s, transform .25s var(--ease);
+}
+.btn { background: var(--blue); color: white; padding: 12px 20px }
+.btn:hover { background: var(--ink) }
+.round { border: 1px solid; width: 44px; height: 44px; border-radius: 50%; flex: none }
+.round:hover { background: var(--sky); color: var(--ink); border-color: transparent }
+.previous .icon { transform: rotate(180deg) }
+.btn:active, .round:active { transform: scale(.96) }
+a .icon, button .icon { transition: transform .25s var(--ease) }
+
+/* Club masthead */
+.header {
+  position: sticky; top: 0; z-index: 5;
+  color: var(--paper); background: var(--night); border-bottom: 1px solid #ffffff29;
+}
+.header-inner, .brand, #nav, .header-actions, .header-phone, .vk {
+  display: flex; align-items: center;
+}
+.header-inner { justify-content: space-between; height: calc(var(--header) - 1px); gap: 18px }
+.brand { gap: 12px; flex: none }
+.brand img { width: clamp(53px, 4.6vw, 73px) }
+.brand strong { display: block; font-size: clamp(28px, 2.2vw, 37px); letter-spacing: .02em }
+.brand small { display: block; font-size: 10px; margin-top: 5px; text-transform: uppercase; font-weight: 800; letter-spacing: .12em }
+#nav { gap: clamp(17px, 2.15vw, 39px); font-size: clamp(14px, 1.04vw, 17px); font-weight: 700 }
+#nav a { padding-block: 10px }
+#nav a:hover, .header-actions a:hover, .footer-inner a:not(.round):hover { color: var(--sky) }
+.header-actions { gap: clamp(16px, 2vw, 32px) }
+.header-phone { font: 750 clamp(24px, 1.8vw, 32px)/1 Alumni, sans-serif; white-space: nowrap; gap: 9px }
+.header-phone .icon { width: 17px }
+.vk { width: 31px; height: 44px }
+.vk svg { width: 100% }
+.menu-toggle { display: none }
+
+/* A jersey front, set over the ball stop */
+.hero { position: relative; isolation: isolate; color: var(--paper); background: #020d1e }
+.hero-picture { position: absolute; inset: 0; z-index: -1 }
+.hero video { height: 100%; object-position: 71% 70% }
+.hero-picture::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #010c1e58, #010c1e29 40%, transparent 55%);
+}
+.hero-inner { display: flex; position: relative; align-items: center; min-height: clamp(536px, 46.5vw, 804px); padding-block: 42px 54px }
+.hero-copy { width: min(44%, 610px); text-align: center; container-type: inline-size }
+.club-title { display: block; font-size: 5.55cqw; font-weight: 680; letter-spacing: .17em; padding-left: .17em }
+.lettering { display: block; position: relative; margin-top: 3.6cqw }
+.lettering::after {
+  content: ''; position: absolute; inset: 0; mask: url(./lion.svg) center / contain no-repeat;
+  background: url(./ink.png); opacity: .57; pointer-events: none;
+}
+.signature {
+  position: relative; display: block; margin: -13.5cqw 0 0 -2cqw;
+  font: 690 17.7cqw/.96 Caveat, cursive; letter-spacing: -.052em;
+  transform: rotate(-6deg); color: var(--sky);
+  -webkit-text-stroke: 1.9cqw #03162f; paint-order: stroke;
+  text-shadow: 0 .045em #03162f;
+}
+.lead { font-size: clamp(15px, 3.5cqw, 21px); line-height: 1.55; margin: 6.4cqw auto 0; font-weight: 600 }
+.lead strong { font-weight: 800; white-space: nowrap }
+.ticket {
+  --stub: 58px;
+  padding-left: 24px; gap: 22px; position: relative;
+  color: var(--night); background-color: var(--gold); border-radius: 3px;
+  font-size: clamp(16px, 1.2vw, 20px); min-height: clamp(56px, 4.25vw, 70px);
+  mask: radial-gradient(circle at calc(100% - var(--stub)) 0%, transparent 5px, black 5.6px) top / 100% 51% no-repeat,
+        radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 5px, black 5.6px) bottom / 100% 51% no-repeat;
+}
+.ticket::before { content: ''; position: absolute; inset: 0; background-image: url(./ink.png); opacity: .26 }
+.ticket span { display: grid; place-items: center; width: var(--stub); align-self: stretch; border-left: 1px dashed #3324009e }
+.ticket .icon { width: 24px; height: 24px; stroke-width: 2.3 }
+.ticket:hover { background-color: var(--paper); transform: rotate(-1.5deg) }
+.ticket:hover .icon, .apply:hover .icon, .coach button:hover .icon { transform: translate(2px, -2px) }
+.ticket:focus-visible { outline-offset: -4px }
+.hero .ticket { margin-top: 5.4cqw }
+.playback { position: absolute; right: 0; bottom: 42px; background: #03142b70; color: white; border-color: #fffc }
+
+/* Next session, printed along the edge of the fixture sheet */
+.paper-edge { position: relative }
+.paper-edge::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px);
+  height: 23px; mask: url(./edge.png) top center / 768px 24px repeat-x;
+  background: inherit; pointer-events: none;
+}
+.fixture { background: var(--paper) }
+.fixture-row, #sessions, #sessions button, .fixture a { display: flex; align-items: center }
+.fixture-row { gap: clamp(22px, 4vw, 64px); justify-content: space-between; padding: 22px 0 28px; border-bottom: 2px solid }
+.fixture h2 { font-size: clamp(24px, 2vw, 34px); white-space: nowrap }
+#date { font: 660 clamp(25px, 2.4vw, 38px)/1 Caveat, cursive; color: var(--blue); transform: rotate(-3deg); margin-top: 3px }
+#sessions { flex: 1; justify-content: space-evenly }
+#sessions button { flex: 1; text-align: left; justify-content: center; gap: 1.3vw; min-height: 60px; border-left: 1px dashed #8994a3; padding: 0 8px }
+#sessions button:last-child { border-right: 1px dashed #8994a3 }
+#sessions strong { font: 800 clamp(44px, 4.25vw, 72px)/1 Alumni, sans-serif; font-variant-numeric: tabular-nums; padding-bottom: 4px; color: var(--blue) }
+#sessions span { font-weight: 800; font-size: clamp(15px, 1.24vw, 21px); line-height: 1.45 }
+#sessions small { display: block; font-weight: 600; color: var(--muted); font-size: .82em }
+#sessions button:hover span { text-decoration: underline; text-underline-offset: 3px; color: var(--blue) }
+.fixture a { font-size: clamp(14px, 1.1vw, 18px); font-weight: 800; gap: 12px }
+.fixture a:hover { color: var(--blue) }
+.fixture a:hover .icon { transform: translateY(3px) }
+
+/* Timetable */
+.section-head, .tools, .views, .views button, #venue-filter, .address { display: flex; align-items: center }
+.section-head { justify-content: space-between; gap: 24px; margin-bottom: 34px; flex-wrap: wrap }
+.tools { gap: 16px; font-size: 14px; font-weight: 760 }
+.select { position: relative; display: block }
+select {
+  appearance: none; padding: 0 40px 0 15px; height: 46px; width: 100%;
+  background: transparent; border: 1px solid var(--ink); border-radius: 2px;
+}
+.select .icon { pointer-events: none; position: absolute; right: 14px; top: calc(50% - 9px); height: 18px; width: 18px }
+.views { border: 1px solid; border-radius: 2px }
+.views button { min-height: 44px; gap: 8px; padding: 0 15px }
+.views button + button { border-left: 1px solid }
+.views .icon { width: 17px }
+.views [aria-pressed=true] { background: var(--ink); color: var(--paper) }
+.views button:not([aria-pressed=true]):hover, #venue-filter button:not([aria-pressed=true]):hover { color: var(--blue) }
+.places { border-block: 2px solid }
+.place {
+  padding: 34px 0; display: grid; align-items: center;
+  grid-template-columns: .65fr 2.45fr 3.45fr 1.2fr auto; gap: clamp(18px, 2.2vw, 36px);
+}
+.place + .place { border-top: 1px solid var(--border) }
+.kit { color: var(--blue); position: relative; width: clamp(62px, 5.5vw, 86px); display: grid; place-items: center }
+.kit svg { width: 100% }
+.kit span { position: absolute; top: 34%; font: 800 clamp(23px, 2.05vw, 33px)/1 Alumni, sans-serif; color: var(--paper) }
+.ground h3, .coach h3 { font-size: clamp(34px, 3.05vw, 50px) }
+.address { font-size: clamp(14px, 1.1vw, 17px); font-weight: 720; gap: 5px; color: var(--blue); margin-top: 10px; text-align: left }
+.address:hover, .coach a:hover, .phones a:hover { text-decoration: underline; text-underline-offset: 4px }
+.address .icon { width: 16px; height: 16px }
+.ground p { margin-top: 4px; color: var(--muted); font-size: 13px; max-width: 31ch }
+.times { font-size: clamp(14px, 1.1vw, 17px) }
+.times strong { font-weight: 800; font-size: 1.19em }
+.times dl > div { display: flex; gap: 10px; justify-content: space-between; margin-top: 4px }
+.times dd { font-weight: 700; white-space: nowrap }
+.price { text-align: center; white-space: nowrap }
+.price strong { font-size: clamp(20px, 1.65vw, 28px); font-weight: 800; letter-spacing: -.04em }
+.price small { display: block; color: var(--muted); font-size: 14px }
+.apply { font-size: 15px; border: 1px solid; padding: 12px 18px; color: var(--blue); border-radius: 2px }
+.apply:hover { background: var(--blue); color: white }
+#venue-filter { gap: 4px 26px; margin-bottom: 20px; flex-wrap: wrap }
+#venue-filter button { font-weight: 700; font-size: 15px; padding-block: 10px }
+#venue-filter [aria-pressed=true] { color: var(--blue); text-decoration: underline 2px; text-underline-offset: 6px }
+.week-days { display: grid; grid-template-columns: repeat(5, 1fr); border-block: 2px solid }
+.weekday { padding-block: 18px }
+.weekday + .weekday { border-left: 1px dashed var(--border) }
+.weekday h3 { padding-left: 15px; font-size: clamp(26px, 2.25vw, 38px); margin-bottom: 16px }
+.slot { padding: 14px 15px; text-align: left; display: grid; gap: 3px; width: 100%; border-top: 1px solid var(--border) }
+.slot strong { color: var(--blue); font-weight: 800; font-size: clamp(17px, 1.45vw, 24px) }
+.slot span { font-size: 15px; font-weight: 700 }
+.slot small, .no-slots { font-size: 13px; color: var(--muted) }
+.slot:hover { background: var(--blue) }
+.slot:hover, .slot:hover * { color: white }
+.no-slots { padding: 15px }
+
+/* Club album */
+.club {
+  background: var(--blue) url(./ink.png); background-blend-mode: soft-light;
+  color: var(--paper); overflow: hidden;
+}
+.story { display: grid; grid-template-columns: 4fr 5fr; gap: 8%; align-items: center }
+.story-copy > p, #caption p { margin-top: 20px; max-width: 44ch; text-wrap: pretty }
+#caption { margin-top: 32px; border-top: 1px dashed #fff8; padding-top: 24px; min-height: 176px }
+#caption h3 { font-size: 22px; font-weight: 800 }
+#caption p { margin-top: 8px }
+.print { transform: rotate(3deg); padding: 14px; background: var(--paper); color: var(--blue); position: relative; box-shadow: 0 10px 24px #00183f3d }
+.print::before {
+  content: ''; position: absolute; width: 29%; height: 9%; top: -5%; left: 39%; z-index: 1;
+  background: #f4e6bdd4 url(./ink.png); transform: rotate(-8deg);
+  clip-path: polygon(1% 0, 100% 0, 99% 19%, 100% 44%, 98% 62%, 100% 84%, 99% 100%, 0 100%, 2% 77%, 0 51%, 1% 24%, 0 11%);
+}
+.feature { display: block; position: relative; width: 100%; overflow: hidden; cursor: zoom-in }
+.feature img { aspect-ratio: 1.54; transition: transform .5s var(--ease); filter: saturate(.83) }
+.feature:hover img { transform: scale(1.03) }
+.feature .icon { position: absolute; bottom: 14px; right: 14px; color: white; filter: drop-shadow(0 0 3px black) }
+.print figcaption { text-align: center; padding-top: 6px; font: 650 clamp(26px, 2.6vw, 42px)/1.05 Caveat, cursive }
+.pager { display: flex; gap: 20px; align-items: center; margin-top: 24px }
+.count { font: 720 23px/1 Alumni, sans-serif; letter-spacing: .03em; padding-bottom: 2px }
+#coach-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; margin-top: 40px }
+.coach { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: clamp(20px, 2.2vw, 42px) }
+.coach img { aspect-ratio: 3/4; object-position: 50% 30%; filter: grayscale(100%) contrast(1.05) }
+.coach p { font-size: clamp(14px, 1.14vw, 18px); margin: 16px 0 22px; text-wrap: pretty }
+.coach a, .coach button { display: flex; gap: 9px; align-items: center; font-size: clamp(14px, 1.1vw, 18px); font-weight: 800; width: fit-content }
+.coach a .icon { width: 17px }
+.coach button { color: var(--blue); padding: 10px 0 }
+.opinions { background: #d9eaf8 }
+.quotes, .questions .wrap { display: grid; grid-template-columns: 30% 1fr; column-gap: 6% }
+.quotes { grid-template-rows: auto 1fr; align-items: start }
+.quotes .pager { grid-column: 1; grid-row: 2; margin-top: 32px }
+#review-list { grid-column: 2; grid-row: span 2 }
+blockquote { font-size: clamp(22px, 2.1vw, 36px); font-weight: 640; line-height: 1.38; letter-spacing: -.026em; text-wrap: pretty }
+#review-list figcaption { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 14px; color: var(--muted) }
+#review-list strong { font: 690 32px/1 Caveat, cursive; color: var(--blue); transform: rotate(-4deg) }
+#faq-list { border-block: 2px solid }
+details + details { border-top: 1px solid var(--border) }
+summary { list-style: none; padding: 21px 0; font-weight: 750; font-size: clamp(17px, 1.4vw, 24px); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px }
+summary::-webkit-details-marker { display: none }
+summary:hover, details[open] summary { color: var(--blue) }
+summary .icon { width: 24px; height: 24px; transition: transform .25s }
+details[open] .icon { transform: rotate(45deg) }
+details p { max-width: 62ch; padding-bottom: 28px; color: var(--muted) }
+.contact { background: var(--night); color: var(--paper) }
+.contact-inner, .phones, .footer-inner, .footer-inner a { display: flex; align-items: center }
+.contact-inner { justify-content: space-between; gap: 34px; padding: 70px 0 }
+.contact-inner p { margin: 16px 0 28px; max-width: 46ch; text-wrap: balance }
+.phones { flex-direction: column; gap: 20px; align-items: flex-start; margin-right: 8% }
+.phones a { font: 760 clamp(36px, 3vw, 50px)/1 Alumni, sans-serif }
+.phones span { display: block; font: 620 15px/1 Manrope, sans-serif; color: var(--sky); margin-bottom: 4px }
+.footer-inner { padding-block: 28px; gap: 28px; border-top: 1px solid #ffffff50; font-size: 14px; font-weight: 700 }
+.footer-inner .brand { margin-right: auto }
+.footer-inner > a:not(.brand) { gap: 6px }
+.footer-inner .round { transform: rotate(-90deg) }
+
+/* Dialogs */
+dialog { padding: 0; border: 0; border-radius: 4px; color: var(--ink); overscroll-behavior: contain }
+dialog[open] { animation: enter .25s var(--ease) both }
+dialog::backdrop { background: #020a19be; backdrop-filter: blur(6px) }
+.close { position: absolute; top: 16px; right: 16px; z-index: 1 }
+.lightbox { width: min(94vw, 1150px); max-width: none; max-height: 94dvh; background: var(--night); color: white }
+.viewer { position: relative }
+.viewer img { max-height: calc(94dvh - 86px); object-fit: contain }
+.viewer-controls { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 18px; text-align: center }
+.lightbox .close { background: var(--night); color: white }
+.signup { width: min(94vw, 510px); max-width: none; max-height: 94dvh }
+.dialog-body { position: relative; padding: 34px }
+.signup .close { background: var(--paper); color: var(--ink); border: 0; width: 36px; height: 36px }
+.signup .display { font-size: 39px; margin: 0 32px 28px 0 }
+#signup-form { font-size: 15px }
+#signup-form label, legend { display: block; font-size: 14px; font-weight: 800; padding: 0 0 8px }
+fieldset { min-width: 0 }
+.year-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 10px }
+.year-picker label { position: relative }
+.year-picker span { display: block; text-align: center; border: 1px solid var(--border); border-radius: 2px; padding: 11px 0 }
+.year-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0 }
+.year-picker input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px }
+.year-picker input:checked + span { background: var(--ink); border-color: var(--ink); color: white }
+.venue-info, .note { margin-block: 10px 20px; font-size: 13px; color: var(--muted) }
+.signup .btn { width: 100%; min-height: 50px }
+.call-instead { display: block; width: fit-content; margin: 18px auto 0; font-size: 14px; color: #124bcf }
+.call-instead:hover { text-decoration: underline }
+
+
+@keyframes enter { from { opacity: 0; transform: translateY(12px) } }
+
+@media (min-width: 1181px) {
+  .hero-inner { min-height: clamp(42vw, calc(100svh - var(--header) - 112px), 46.5vw) }
+  .hero video { object-position: 71% 80% }
+}
+@media (min-width: 1750px) {
+  .hero-copy { margin-left: max(-3vw, -90px) }
+}
+@media (max-width: 1180px) {
+  #nav { gap: 1.6vw }
+  .header-phone .icon, .vk { display: none }
+  .hero-copy { width: 47% }
+  .place { gap: 15px }
+  .coach { grid-template-columns: 36% 1fr }
+  .coach img { align-self: start; height: 100% }
+  #coach-list { gap: 3% }
+}
+@media (max-width: 1000px) {
+  :root { --gutter: 4.5vw; --header: 68px }
+  .header-actions { margin-left: auto }
+  .menu-toggle { display: grid; place-items: center; order: 3; width: 44px; height: 44px; margin-right: -9px }
+  .menu-toggle .icon { width: 25px; height: 25px }
+  #nav {
+    display: none; position: absolute; inset: 100% 0 auto; padding: 12px var(--gutter) 22px;
+    background: var(--night); font-size: 17px; border-top: 1px solid #fff3;
+    max-height: calc(100dvh - var(--header)); overflow: auto;
+  }
+  #nav a { display: block; padding-block: 12px }
+  .menu-toggle[aria-expanded=true] + #nav { display: block }
+  .hero-inner { min-height: 484px }
+  .ticket { --stub: 52px; font-size: 15px; gap: 16px; padding-left: 18px; min-height: 52px }
+  .lead { text-wrap: balance }
+  .fixture-row { gap: 16px }
+  #sessions strong { font-size: 38px }
+  .fixture a { gap: 5px }
+  .fixture h2 { font-size: 22px }
+  #date { font-size: 23px }
+  .section-head { flex-direction: column; align-items: start }
+  .tools { width: 100%; justify-content: space-between }
+  .place { grid-template-columns: auto 2fr 2.6fr auto; gap: 12px 20px }
+  .times, .ground, .kit { grid-row: span 2 }
+  .price { align-self: end }
+  .price small { display: inline }
+  .apply { align-self: start; padding: 9px 10px; gap: 5px; font-size: 14px }
+  .kit { width: 56px }
+  .kit span { font-size: 22px }
+  .weekday h3, .slot { padding-left: 10px; padding-right: 6px }
+  .weekday h3 { font-size: 24px }
+  .story { gap: 5% }
+  .story-copy { font-size: 15px }
+  .coach { display: block }
+  .coach img { height: auto; aspect-ratio: 1.33; margin-bottom: 24px; object-position: center 25% }
+  .phones { margin-right: 0 }
+}
+@media (max-width: 850px) {
+  #sessions button { flex-direction: column; gap: 0; text-align: center }
+  .place { grid-template-columns: 2fr 2.6fr auto }
+  .kit { display: none }
+  .week-days { grid-template-columns: 1fr }
+  .weekday { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 8px; padding: 6px 0 }
+  .weekday + .weekday { border: 0; border-top: 1px solid var(--border) }
+  .weekday h3 { padding-left: 0; margin: 0 }
+  .slot { border: 0 }
+  .quotes, .questions .wrap { grid-template-columns: 29% 1fr; column-gap: 4% }
+  .contact-inner { display: grid; grid-template-columns: 1fr auto }
+}
+@media (max-width: 760px) {
+  :root { --header: 62px; --gutter: 5.3vw }
+  .header-inner { gap: 12px }
+  .header-phone { font-size: 21px }
+  .brand { gap: 8px }
+  .brand strong { font-size: 25px }
+  .brand small { font-size: 8px; margin-top: 3px }
+  .brand img { width: 44px }
+  .hero-picture { height: min(90vw, 480px); bottom: auto }
+  .hero video { object-position: 94% 50% }
+  .hero-picture::after { bottom: -1px; background: linear-gradient(transparent 81%, #020d1e 99%) }
+  .hero-inner { padding: min(89vw, 476px) 0 53px; justify-content: center }
+  .hero-copy { width: min(98%, 380px) }
+  .club-title { font-size: 6.2cqw }
+  .lead { margin-top: 7cqw }
+  .hero .ticket { margin-top: 22px }
+  .playback { top: min(67vw, 360px); right: -4px; width: 40px; height: 40px; bottom: auto }
+  .playback .icon { width: 17px }
+  .fixture-row { flex-wrap: wrap; padding-block: 16px 22px }
+  .fixture-row header { width: 100%; display: flex; gap: 4px 12px; justify-content: space-between; align-items: baseline; flex-wrap: wrap }
+  .fixture h2 { font-size: 24px }
+  #date { margin: 0; font-size: 23px }
+  #sessions { flex-basis: 100%; justify-content: flex-start }
+  #sessions button { flex-direction: row; gap: 10px; justify-content: flex-start; border: 0; padding: 0; min-height: 50px; text-align: left }
+  #sessions button:last-child { border: 0 }
+  #sessions button + button { border-left: 1px dashed #8994a3; padding-left: 18px }
+  #sessions span { font-size: 14px }
+  .fixture a { gap: 10px }
+  .fixture a .icon { width: 16px }
+  .section { padding-block: 48px }
+  .display { font-size: clamp(40px, 10.9vw, 56px) }
+  .tools { flex-direction: column; align-items: stretch; gap: 12px }
+  .views button { flex: auto; justify-content: center; min-height: 44px; padding: 0 5px; gap: 5px }
+  .section-head { margin-bottom: 22px }
+  .place { grid-template-columns: 1fr auto; gap: 20px 14px; padding-block: 26px }
+  .ground { grid-area: 1 / 1 / 2 / 2 }
+  .ground p { max-width: none }
+  .kit { display: grid; grid-area: 1 / 2 / 2 / 3; justify-self: end; align-self: start }
+  .times { grid-area: 2 / 1 / 3 / -1 }
+  .price { text-align: left; align-self: center }
+  .apply { min-height: 44px; padding-inline: 14px }
+  .weekday { grid-template-columns: .9fr 1fr }
+  .weekday h3 { grid-row: span 2 }
+  .weekday:not(:has(.slot + .slot)) h3 { grid-row: auto }
+  .slot, .no-slots { grid-column: 2; padding-block: 10px }
+  .story, .questions .wrap, .contact-inner { display: flex; flex-direction: column; align-items: stretch; gap: 28px }
+  .story-copy { display: contents }
+  .story-copy > p { margin-top: -14px }
+  .print { width: 95%; margin: 8px auto; order: 1; padding: 9px }
+  #caption { order: 2; margin-top: 0; padding-top: 20px; min-height: 0 }
+  .story .pager { order: 3; margin-top: -4px }
+  #coach-list, .quotes { grid-template-columns: 1fr; gap: 28px }
+  #coach-list { margin-top: 28px }
+  .coach { display: grid; grid-template-columns: 36% 1fr; align-items: start }
+  .coach img { aspect-ratio: .75; margin: 0 }
+  .coach p { margin: 12px 0 }
+  .quotes .pager, #review-list { grid-area: auto; margin: 0 }
+  .quotes h2 br { display: none }
+  .questions { padding-bottom: 65px }
+  .contact-inner { padding-block: 44px }
+  .phones { flex-direction: row; flex-wrap: wrap; gap: 24px 32px }
+  .footer-inner { flex-wrap: wrap; gap: 18px }
+  .footer-inner .round { margin-left: auto }
+}
+@media (max-width: 510px) {
+  .views { font-size: 13px }
+  .views .icon { display: none }
+  #venue-filter { gap: 0 16px }
+  #venue-filter button { font-size: 14px }
+  .fixture-row header { display: grid }
+  .coach { gap: 15px }
+  .coach h3 { font-size: 30px }
+  .coach p { font-size: 13px }
+  .footer-inner .brand { flex-basis: 65% }
+  .footer-inner > a:not(.round, .brand) { order: 1 }
+  .dialog-body { padding: 28px 20px 24px }
+  .signup .display { font-size: 9vw }
+  .viewer-controls { padding: 14px 8px; font-size: 13px; gap: 7px }
+  .lightbox .close { top: 8px; right: 8px }
+  .signup .btn { padding-inline: 12px }
+}
+@media (max-width: 400px) {
+  .ticket { --stub: 47px; font-size: 14px; padding-left: 15px; gap: 13px }
+  #sessions strong { font-size: 34px }
+  #sessions span { font-size: 13px }
+  #sessions button { gap: 7px }
+  #sessions button + button { padding-left: 12px }
+  .coach { grid-template-columns: 30% 1fr }
+}
+@media (max-width: 360px) {
+  .header-phone { font-size: 0; gap: 0; width: 42px; height: 42px; justify-content: center }
+  .header-phone .icon { display: block; width: 19px }
+  .header-inner { gap: 4px }
+  #sessions button { display: block }
+  .times { font-size: 13px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
