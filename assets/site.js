@@ -47,20 +47,17 @@
   }
 
   const hero = $('.hero');
-  const slides = hero.querySelectorAll('.slide');
-  const pictures = $('.hero-picture').children;
   const video = $('video', hero);
   const playback = $('.playback');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const still = video.poster;
-  let current = 0;
   let failed = false;
 
   function playbackState() {
     const [label, symbol] = !video.paused ? ['Приостановить анимацию', 'pause']
       : !video.ended && video.currentTime > 0 ? ['Продолжить анимацию', 'play']
       : ['Повторить анимацию', 'replay'];
-    playback.hidden = current !== 0 || failed;
+    playback.hidden = failed;
     playback.setAttribute('aria-label', label);
     playback.title = label;
     $('use', playback).setAttribute('href', '#' + symbol);
@@ -98,82 +95,81 @@
     video.poster = './assets/images/kickoff.webp';
     play();
   }
-  bindCarousel(hero, delta => {
-    current = (current + delta + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      slide.hidden = i !== current;
-      pictures[i].classList.toggle('active', i === current);
-    });
-    $('.slide-index b').textContent = pad(current + 1);
-    $('.progress').style.setProperty('--value', (current + 1) / slides.length);
-    if (current !== 0) video.pause();
-    else if (!reduce.matches && !navigator.connection?.saveData && !failed) {
-      video.currentTime = 0;
-      play();
-    }
-    playbackState();
-  });
 
-  // One selection drives the club story, thumbnails and full-screen view.
+  // Show only sessions still ahead on the first available club day.
+  const fixture = $('.fixture');
+  const sessions = $('#sessions');
+  let lastUpdate = '';
+  function updateTraining() {
+    if (document.hidden || sessions.contains(document.activeElement)) return;
+    const upcoming = window.nextTraining(window.FC_LION.branches);
+    fixture.hidden = !upcoming;
+    if (!upcoming) return;
+    const { dateLabel, day, sessions: entries } = upcoming;
+    const key = dateLabel + entries.map(item => item.branch.id).join();
+    if (key === lastUpdate) return;
+    lastUpdate = key;
+    $('#date').textContent = dateLabel;
+    sessions.innerHTML = entries.map(({ branch, time }) => `
+      <button data-pick="${branch.id}" data-day="${day}" aria-haspopup="dialog">
+        <strong>${time.split('–')[0]}</strong>
+        <span>${branch.shortName}<small>${branch.ageLabel}</small></span>
+        <span class="sr">Записаться</span>
+      </button>`).join('');
+  }
+  updateTraining();
+  setInterval(updateTraining, 60000);
+  document.addEventListener('visibilitychange', updateTraining);
+  sessions.addEventListener('focusout', () => requestAnimationFrame(updateTraining));
+
   const box = $('.lightbox');
   const feature = $('.feature');
-  const steps = $('#steps');
-  const thumbs = $('.thumbs');
   let photo = 0;
-  steps.innerHTML = gallery.map((item, i) => `
-    <div class="step">
-      <button aria-controls="stage-${i}" aria-expanded="false">
-        <span>${pad(i + 1)}</span>${item.title}${icon('plus')}
-      </button>
-      <p id="stage-${i}" hidden>${item.text}</p>
-    </div>`).join('');
-  thumbs.innerHTML = gallery.map(item => `
-    <button aria-label="${item.title}"><img loading="lazy" src="${item.src}" alt=""></button>`).join('');
-  function selectPhoto(i) {
-    photo = (i + gallery.length) % gallery.length;
+  function selectPhoto(delta) {
+    photo = (photo + delta + gallery.length) % gallery.length;
     const item = gallery[photo];
     for (const img of [$('img', feature), $('img', box)]) {
       img.src = item.src;
       img.alt = item.alt;
     }
-    $('.viewer-controls span').textContent = `${photo + 1} / ${gallery.length} · ${item.title}`;
-    gallery.forEach((_, j) => {
-      $('button', steps.children[j]).setAttribute('aria-expanded', j === photo);
-      $('p', steps.children[j]).hidden = j !== photo;
-      thumbs.children[j].setAttribute('aria-pressed', j === photo);
-    });
+    const count = `${pad(photo + 1)} / ${pad(gallery.length)}`;
+    $('.viewer-controls span').textContent = `${count} · ${item.title}`;
+    $('.story .count').textContent = count;
+    $('.print figcaption').textContent = item.caption;
+    $('#caption').innerHTML = `<h3>${item.title}</h3><p>${item.text}</p>`;
   }
-  gallery.forEach((_, i) => {
-    const button = $('button', steps.children[i]);
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-expanded') === 'true') {
-        button.setAttribute('aria-expanded', 'false');
-        $('p', steps.children[i]).hidden = true;
-      } else selectPhoto(i);
-    });
-    thumbs.children[i].addEventListener('click', () => selectPhoto(i));
-  });
   selectPhoto(0);
   feature.addEventListener('click', () => box.showModal());
   $('.close', box).addEventListener('click', () => box.close());
   box.addEventListener('click', event => { if (event.target === box) box.close(); });
-  bindCarousel(box, delta => selectPhoto(photo + delta));
+  bindCarousel(box, selectPhoto);
+  bindCarousel($('.story'), selectPhoto);
 
   $('#coach-list').innerHTML = coaches.map(person => `
     <article class="coach">
       <img src="${person.photo}" width="420" height="560" alt="${person.fullName}" loading="lazy">
       <div>
-        <h3>${person.fullName}</h3>
+        <h3>${person.shortName}</h3>
         <p>${person.focus}</p>
         <a href="${person.phoneHref}">${icon('phone')}${person.phoneDisplay}</a>
         <button data-coach="${person.id}" aria-haspopup="dialog">Написать тренеру ${icon('out')}</button>
       </div>
     </article>`).join('');
-  $('#review-list').innerHTML = reviews.map(item => `
-    <figure>
-      <blockquote>«${item.text}»</blockquote>
-      <figcaption><strong>${item.author}</strong><span>${item.meta}</span></figcaption>
-    </figure>`).join('');
+
+  let review = 0;
+  function selectReview(delta) {
+    review = (review + delta + reviews.length) % reviews.length;
+    const item = reviews[review];
+    $('.quotes .count').textContent = `${pad(review + 1)} / ${pad(reviews.length)}`;
+    $('#review-list').innerHTML = `
+      <figure>
+        <blockquote>«${item.text}»</blockquote>
+        <figcaption><strong>${item.author}</strong><span>${item.meta}</span></figcaption>
+      </figure>`;
+  }
+  selectReview(0);
+  bindCarousel($('.quotes'), selectReview);
+
   $('#faq-list').innerHTML = faq.map(item => `
     <details>
       <summary>${item.q}${icon('plus')}</summary>

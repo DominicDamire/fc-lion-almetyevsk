@@ -12,27 +12,29 @@
   const years = [...new Set(branches.flatMap(b => b.years))].sort((a, b) => a - b);
   years.forEach(value => year.add(new Option(`${value} г.р.`, value)));
 
-  function card(b) {
+  function venueRow(b) {
     return `
       <article class="place" data-place="${b.id}">
-        <div class="place-photo">
-          <img src="${b.photo}" loading="lazy" alt="">
-          <span class="age">${b.ageLabel}</span>
+        <div class="kit" aria-hidden="true">
+          <svg viewBox="0 0 80 78" fill="currentColor">
+            <path d="M28 3 11 10 0 29 14 37 20 28V74H60V28L66 37 80 29 69 10 52 3Q40 9 28 3Z"/>
+            <path stroke="var(--paper)" fill="none" stroke-width="2.5" d="M28 3Q40 20 52 3 M2 25 16 33 M64 33 78 25"/>
+          </svg>
+          <span>${b.code}</span>
         </div>
-        <div class="place-body">
+        <div class="ground">
           <h3>${b.shortName}</h3>
           <button class="address" data-map="${b.id}" aria-haspopup="dialog"
                   aria-label="${b.address} на карте">${icon('pin')}${b.address}</button>
-          <p class="surface">${b.surface}</p>
-          <dl class="times">
-            ${b.scheduleLines.map(line => `<div><dt>${line.days}</dt><dd>${line.time}</dd></div>`).join('')}
-          </dl>
-          <div class="place-bottom">
-            <div class="price"><strong>${b.priceFormatted}</strong> <small>/ мес.</small></div>
-            <button class="btn navy" data-pick="${b.id}" aria-haspopup="dialog"
-                    aria-label="Записаться на тренировку, ${b.shortName}">Записаться ${icon('out')}</button>
-          </div>
+          <p>${b.surface}</p>
         </div>
+        <div class="times">
+          <strong>${b.ageLabel}</strong>
+          <dl>${b.scheduleLines.map(line => `<div><dt>${line.days}</dt><dd>${line.time}</dd></div>`).join('')}</dl>
+        </div>
+        <div class="price"><strong>${b.priceFormatted}</strong> <small>/ мес.</small></div>
+        <button class="apply" data-pick="${b.id}" aria-haspopup="dialog"
+                aria-label="Записаться на тренировку, ${b.shortName}">Записаться ${icon('out')}</button>
       </article>`;
   }
 
@@ -64,7 +66,7 @@
 
   function filterYear() {
     matches = branches.filter(b => !year.value || b.years.includes(Number(year.value)));
-    places.innerHTML = matches.map(card).join('');
+    places.innerHTML = matches.map(venueRow).join('');
     if (matches.length === 1 || !matches.some(b => b.id === venue)) venue = 'all';
     filter.hidden = matches.length < 2;
     filter.innerHTML = [{ id: 'all', shortName: 'Все площадки' }, ...matches]

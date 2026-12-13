@@ -4,19 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ФК «Лион» — детский футбольный клуб в Альметьевске</title>
-  <meta name="description" content="Футбол для мальчиков 2014–2018 года рождения в Альметьевске. Расписание, стоимость занятий и запись к тренерам в АКФК, манеж «Физра» и СК «Мирас».">
-  <meta name="theme-color" content="#070f1d">
+  <meta name="description" content="Футбол для мальчиков 2014–2018 годов рождения в Альметьевске. Расписание, стоимость занятий и запись к тренерам в АКФК, манеж «Физра» и СК «Мирас».">
+  <meta name="theme-color" content="#061326">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="ФК «Лион» — детский футбольный клуб в Альметьевске">
-  <meta property="og:description" content="Группы для ребят 2014–2018 года рождения. Три площадки в Альметьевске, расписание и запись на первую тренировку.">
+  <meta property="og:description" content="Группы для ребят 2014–2018 годов рождения. Три площадки в Альметьевске, расписание и запись на первую тренировку.">
   <meta property="og:image" content="https://dominicdamire.github.io/fc-lion-almetyevsk/assets/images/og-preview.jpg">
   <link rel="icon" type="image/webp" href="./assets/fc-lion-crest-3d.webp">
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alumni-sans-cyrillic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/manrope-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/caveat-cyrillic.woff2" crossorigin>
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="stylesheet" href="./assets/map.css">
   <script src="./assets/club-data.js" defer></script>
+  <script src="./assets/next-training.js" defer></script>
   <script src="./assets/schedule.js" defer></script>
   <script src="./assets/signup.js" defer></script>
   <script src="./assets/site.js" defer></script>
@@ -51,58 +53,52 @@
         <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
       </button>
       <nav id="nav" aria-label="Основное меню">
-        <a href="#journey">О клубе</a>
         <a href="#timetable">Расписание и цены</a>
+        <a href="#journey">О клубе</a>
         <a href="#coaches">Тренеры</a>
         <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
         <a href="#contacts">Контакты</a>
-        <a class="mobile-phone" href="tel:+79520415039">8 (952) 041-50-39</a>
       </nav>
       <div class="header-actions">
         <a class="header-phone" href="tel:+79520415039"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>8 (952) 041-50-39</a>
-        <a class="btn lime" href="#enroll">Записаться <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="vk" href="https://vk.com/club226822328" target="_blank" rel="noopener" aria-label="Клуб во ВКонтакте">
+          <svg viewBox="0 0 33 20" aria-hidden="true"><path fill="currentColor" d="M0 1h5.6C6 10 10 14 13 14.7V1h5.3v7.8C21.1 8.4 24.1 5 25.2 1h5.4a16 16 0 0 1-6.4 10 16 16 0 0 1 7.7 9h-6c-1.4-3.7-4-6.2-7.6-6.6V20h-.6C6.9 20 .7 13 0 1Z"/></svg>
+        </a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-label="Детский футбольный клуб «Лион»" aria-roledescription="Карусель">
+    <section class="hero" aria-label="Детский футбольный клуб «Лион»">
       <div class="hero-picture" aria-hidden="true">
-        <video class="active" muted playsinline preload="none" width="1774" height="886" poster="./assets/images/practice.webp">
+        <video muted playsinline preload="none" width="1774" height="886" poster="./assets/images/practice.webp">
           <source src="./assets/stop.mp4" type="video/mp4">
           <source src="./assets/stop.webm" type="video/webm">
         </video>
-        <img src="./assets/images/team.webp" fetchpriority="low" alt="">
-        <img src="./assets/images/match.webp" fetchpriority="low" alt="">
       </div>
       <div class="wrap hero-inner">
-        <div class="hero-copy" aria-live="polite" aria-atomic="true">
-          <div class="slide">
-            <p class="kicker"><span class="signal"></span>Открыт набор в группы</p>
-            <h1 class="display">Футбольный<br>клуб <em>«Лион»</em></h1>
-            <p class="lead">Тренировки для мальчиков <span>2014–2018</span> года рождения на&nbsp;трёх площадках Альметьевска.</p>
-          </div>
-          <div class="slide" hidden>
-            <p class="kicker">Детский футбольный клуб «Лион»</p>
-            <h2 class="display">Играем<br><em>в команде</em></h2>
-            <p class="lead">Учимся играть в пас и вместе выходим на&nbsp;поле в&nbsp;матчах Альметьевской футбольной лиги.</p>
-          </div>
-          <div class="slide" hidden>
-            <p class="kicker">Первая тренировка</p>
-            <h2 class="display">Начни<br><em>с нуля</em></h2>
-            <p class="lead">Опыт не нужен. Тренер познакомит ребёнка с&nbsp;командой и&nbsp;покажет, как вести мяч и&nbsp;отдавать пас.</p>
-          </div>
+        <div class="hero-copy">
+          <h1>
+            <span class="club-title">Детский футбольный клуб</span>
+            <span class="lettering"><img src="./assets/lion.svg" width="514" height="218" alt="Лион" fetchpriority="high"></span>
+            <span class="signature">Альметьевск</span>
+          </h1>
+          <p class="lead">Набираем мальчиков <strong>2014–2018</strong> годов&nbsp;рождения.<br>Занятия от 3&#8239;300 ₽ в месяц.</p>
+          <a class="ticket" href="#enroll" aria-haspopup="dialog">Записаться на тренировку <span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></span></a>
         </div>
-        <div class="hero-actions">
-          <a class="btn lime" href="#enroll">Записаться на тренировку <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="btn ghost" href="#timetable" aria-label="Расписание и цены"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg><span>Расписание и цены</span></a>
-        </div>
-        <div class="slider-nav">
-          <button class="round previous" aria-label="Предыдущий слайд"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button class="round forward" aria-label="Следующий слайд"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <span class="slide-index"><b>01</b><span class="progress"></span>03</span>
-          <button class="round playback" aria-label="Повторить анимацию" title="Повторить анимацию" hidden><svg class="icon" aria-hidden="true"><use href="#replay"/></svg></button>
-        </div>
+        <button class="round playback" aria-label="Повторить анимацию" title="Повторить анимацию" hidden><svg class="icon" aria-hidden="true"><use href="#replay"/></svg></button>
+      </div>
+    </section>
+
+    <section class="fixture paper-edge" aria-label="Ближайшие тренировки" hidden>
+      <div class="wrap fixture-row">
+        <header>
+          <h2>Ближайшие тренировки</h2>
+          <p id="date"></p>
+        </header>
+        <div id="sessions"></div>
+        <a href="#timetable">Все тренировки <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </div>
     </section>
 
@@ -113,7 +109,7 @@
           <div class="tools">
             <label class="select">
               <select id="year-filter" aria-label="Год рождения ребёнка">
-                <option value="">Все возрасты</option>
+                <option value="">Год рождения</option>
               </select>
               <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
             </label>
@@ -137,17 +133,22 @@
     <section class="club section" id="journey">
       <div class="wrap story">
         <div class="story-copy">
-          <h2 class="display">О клубе</h2>
+          <h2 class="display">Внутри клуба</h2>
           <p>С 2024 года учим ребят в Альметьевске играть в футбол. Тренируемся круглый год в залах и на крытом газоне.</p>
-          <div id="steps"></div>
+          <div id="caption" aria-live="polite"></div>
+          <div class="pager">
+            <button class="round previous" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span class="count"></span>
+            <button class="round forward" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
         </div>
-        <div class="gallery" id="gallery" role="group" aria-label="Фотографии тренировок">
+        <figure id="gallery" class="print">
           <button class="feature" aria-label="Увеличить фотографию" aria-haspopup="dialog">
             <img src="./assets/images/hero-05-nordic.webp" alt="Знакомство с тренером" loading="lazy">
             <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
           </button>
-          <div class="thumbs"></div>
-        </div>
+          <figcaption></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -158,9 +159,14 @@
       </div>
     </section>
     <section class="section opinions" id="reviews">
-      <div class="wrap">
-        <h2 class="display">Отзывы родителей</h2>
-        <div id="review-list"></div>
+      <div class="wrap quotes">
+        <h2 class="display">Родители<br> о клубе</h2>
+        <div id="review-list" aria-live="polite"></div>
+        <div class="pager">
+          <button class="round previous" aria-label="Предыдущий отзыв"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span class="count"></span>
+          <button class="round forward" aria-label="Следующий отзыв"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
       </div>
     </section>
     <section class="section questions" id="faq">
@@ -169,30 +175,29 @@
         <div id="faq-list"></div>
       </div>
     </section>
-
-    <section class="contact section" id="contacts">
-      <div class="wrap">
-        <h2 class="display" id="enroll">Первая<br><em>тренировка</em></h2>
-        <p>Выберите площадку и напишите тренеру, чтобы договориться о&nbsp;первом занятии.</p>
-        <a class="btn lime" href="#enroll">Записаться на тренировку <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </section>
   </main>
-  <footer>
-    <div class="wrap footer-inner">
-      <a class="brand" href="#top">
-        <img src="./assets/fc-lion-crest-3d.webp" alt="" width="52" height="57">
-        <span><strong>ФК Лион</strong><small>Альметьевск</small></span>
-      </a>
-      <div class="phones">
-        <a href="tel:+79520415039">8 (952) 041-50-39</a>
-        <a href="tel:+79809177759">+7 (980) 917-77-59</a>
+  <footer class="contact paper-edge" id="contacts">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div>
+          <h2 class="display" id="enroll">Первая тренировка</h2>
+          <p>Позвоните или напишите тренеру, чтобы договориться о занятии.</p>
+          <a class="ticket" href="#enroll" aria-haspopup="dialog">Записаться на тренировку <span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></span></a>
+        </div>
+        <div class="phones">
+          <a href="tel:+79520415039"><span>Тимур Дамирович</span>8 (952) 041-50-39</a>
+          <a href="tel:+79809177759"><span>Антон Сергеевич</span>+7 (980) 917-77-59</a>
+        </div>
       </div>
-      <div class="social">
+      <div class="footer-inner">
+        <a class="brand" href="#top">
+          <img src="./assets/fc-lion-crest-3d.webp" alt="" width="52" height="57">
+          <span><strong>ФК Лион</strong><small>Альметьевск</small></span>
+        </a>
         <a href="https://vk.com/club226822328" target="_blank" rel="noopener">ВКонтакте <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         <a href="https://www.instagram.com/fc_lion_alm/" target="_blank" rel="noopener">Instagram <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="#top" class="round" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <a href="#top" class="round" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
 
@@ -217,7 +222,7 @@
           <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
         </div>
         <p class="note">В WhatsApp откроется черновик. Отправьте его тренеру и дождитесь подтверждения времени.</p>
-        <button class="btn lime" type="submit">Написать в WhatsApp <svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
+        <button class="btn" type="submit">Написать в WhatsApp <svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
         <a class="call-instead" href="tel:+79520415039"></a>
       </form>
     </div>

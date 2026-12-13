@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 514 218" fill-rule="evenodd">
+  <title>Лион</title>
+  <defs>
+    <path id="letters" d="
+      M8 169 21 166 32 26 Q76 19 122 14 V183 L80 189 V55 L68 57 57 183 42 199 8 206 Z
+      M136 13 176 10 V94 L207 9 247 8 V175 L207 176 V94 L176 177 136 181 Z
+      M261 29 282 8 Q317 8 352 11 L373 33 V160 L352 179 Q317 176 282 175 L261 154 Z
+      M304 47 V136 L309 141 325 142 330 137 V48 L325 43 309 42 Z
+      M387 13 430 17 V82 L461 86 V21 L504 29 V205 L461 196 V124 L430 119 V190 L387 182 Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#letters" fill="#114cbd" stroke="#114cbd" stroke-width="10" transform="translate(2 6)"/>
+    <use xlink:href="#letters" fill="#fff9e9" stroke="#fff9e9" stroke-width="9"/>
+    <use xlink:href="#letters" fill="#fff9e9" stroke="#071e42" stroke-width="5" paint-order="stroke"/>
+  </g>
+</svg>
