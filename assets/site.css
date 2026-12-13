@@ -195,7 +195,8 @@ a .icon, button .icon { transition: transform .25s var(--ease) }
 .tools { gap: 16px; font-size: 14px; font-weight: 760 }
 .select { position: relative; display: block }
 select {
-  appearance: none; padding: 0 40px 0 15px; height: 46px; width: 100%;
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  padding: 0 40px 0 15px; height: 46px; line-height: 44px; width: 100%;
   background: transparent; border: 1px solid var(--ink); border-radius: 2px;
 }
 .select .icon { pointer-events: none; position: absolute; right: 14px; top: calc(50% - 9px); height: 18px; width: 18px }
